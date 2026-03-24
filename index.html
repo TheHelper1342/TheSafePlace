@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TheSafePlace.com — Massachusetts</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #0b1020;
+    color: #e5e7eb;
+    font-family: system-ui, sans-serif;
+  }
+
+  header {
+    background: #111827;
+    padding: 16px 20px;
+    font-size: 22px;
+    font-weight: 700;
+    border-bottom: 1px solid #1f2937;
+  }
+
+  header span {
+    color: #4ade80;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 60px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: #050816;
+    border-right: 1px solid #1f2937;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .sidebar-title {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 10px;
+  }
+
+  .location-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .location-item {
+    display: block;
+    padding: 8px 10px;
+    background: #0b1020;
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    color: #e5e7eb;
+  }
+
+  .location-item:hover {
+    background: #111827;
+  }
+
+  .badge {
+    float: right;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .green { background: #064e3b; color: #6ee7b7; }
+  .yellow { background: #78350f; color: #facc15; }
+  .red { background: #7f1d1d; color: #fca5a5; }
+  .blue { background: #0f172a; color: #60a5fa; }
+  .purple { background: #3b0764; color: #e879f9; }
+
+  .all-towns-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    text-align: center;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    color: #e5e7eb;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .all-towns-btn:hover {
+    background: #1f2937;
+  }
+
+  .legend {
+    margin-top: 16px;
+    font-size: 11px;
+    color: #9ca3af;
+    line-height: 1.6;
+  }
+
+  .legend span {
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  /* MAIN */
+  .main {
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .place-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .safety {
+    font-size: 14px;
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    margin: 2px 4px 2px 0;
+    border-radius: 999px;
+    background: #111827;
+    border: 1px solid #1f2937;
+    font-size: 11px;
+    color: #e5e7eb;
+  }
+
+  h2 {
+    margin-top: 28px;
+    margin-bottom: 8px;
+    font-size: 20px;
+  }
+
+  h3 {
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-size: 16px;
+  }
+
+  .detail-list {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .town-section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #1f2937;
+  }
+
+  #all-towns {
+    margin-top: 40px;
+    border-top: 1px solid #1f2937;
+    padding-top: 20px;
+  }
+
+  .town-list {
+    list-style: none;
+    padding: 0;
+    line-height: 1.8;
+    font-size: 14px;
+  }
+
+  @media (max-width: 800px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  TheSafePlace<span>.com</span> — Massachusetts
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Featured Places</div>
+    <ul class="location-list">
+      <li><a href="#boston" class="location-item">
+        Boston <span class="badge green">Safe</span>
+      </a></li>
+      <li><a href="#cambridge" class="location-item">
+        Cambridge <span class="badge green">Safe</span>
+      </a></li>
+      <li><a href="#salem" class="location-item">
+        Salem <span class="badge green">Safe</span>
+      </a></li>
+      <li><a href="#plymouth" class="location-item">
+        Plymouth <span class="badge green">Safe</span>
+      </a></li>
+      <li><a href="#capecod" class="location-item">
+        Cape Cod <span class="badge green">Safe</span>
+      </a></li>
+      <li><a href="#marthas" class="location-item">
+        Martha’s Vineyard <span class="badge green">Safe</span>
+      </a></li>
+      <li><a href="#nantucket" class="location-item">
+        Nantucket <span class="badge green">Safe</span>
+      </a></li>
+      <li><a href="#stoneham" class="location-item">
+        Stoneham <span class="badge green">Safe</span>
+      </a></li>
+      <li><a href="#foxborough" class="location-item">
+        Foxborough <span class="badge green">Safe</span>
+      </a></li>
+    </ul>
+
+    <div class="sidebar-title" style="margin-top:14px;">Caution / Red / Rural</div>
+    <ul class="location-list">
+      <li><a href="#springfield" class="location-item">
+        Springfield <span class="badge yellow">Caution</span>
+      </a></li>
+      <li><a href="#worcester" class="location-item">
+        Worcester <span class="badge yellow">Caution</span>
+      </a></li>
+      <li><a href="#fallriver" class="location-item">
+        Fall River <span class="badge yellow">Caution</span>
+      </a></li>
+      <li><a href="#newbedford" class="location-item">
+        New Bedford <span class="badge yellow">Caution</span>
+      </a></li>
+      <li><a href="#lawrence" class="location-item">
+        Lawrence <span class="badge red">Dangerous</span>
+      </a></li>
+      <li><a href="#brockton" class="location-item">
+        Brockton <span class="badge red">Dangerous</span>
+      </a></li>
+      <li><a href="#westernma" class="location-item">
+        Western MA (Rural) <span class="badge blue">No Hotels</span>
+      </a></li>
+    </ul>
+
+    <div class="sidebar-title" style="margin-top:14px;">Purple Activity Places</div>
+    <ul class="location-list">
+      <li><a href="#rockport" class="location-item">
+        Rockport <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#ipswich" class="location-item">
+        Ipswich <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#essex" class="location-item">
+        Essex <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#manchester" class="location-item">
+        Manchester‑by‑the‑Sea <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#concord" class="location-item">
+        Concord <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#lincoln" class="location-item">
+        Lincoln <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#shelburne" class="location-item">
+        Shelburne Falls <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#charlemont" class="location-item">
+        Charlemont <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#williamstown" class="location-item">
+        Williamstown <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#lenox" class="location-item">
+        Lenox <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#greatbarrington" class="location-item">
+        Great Barrington <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#greylock" class="location-item">
+        Mount Greylock Area <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#wachusett" class="location-item">
+        Wachusett Mountain Area <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#deerfield" class="location-item">
+        Deerfield <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+      <li><a href="#plumisland" class="location-item">
+        Newbury / Plum Island <span class="badge purple">Great / Few Hotels</span>
+      </a></li>
+    </ul>
+
+    <a href="#all-towns" class="all-towns-btn">ALL TOWNS</a>
+
+    <div class="legend">
+      <span><span class="badge green">Safe</span> Safe & tourist‑friendly</span><br>
+      <span><span class="badge yellow">Caution</span> Mixed safety, use caution</span><br>
+      <span><span class="badge red">Dangerous</span> Higher‑risk, not tourist‑focused</span><br>
+      <span><span class="badge blue">No Hotels</span> No hotels, not tourist area</span><br>
+      <span><span class="badge purple">Great / Few Hotels</span> Great place, few or no hotels</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section class="town-section" id="overview">
+      <div class="place-title">Massachusetts — Overview</div>
+      <div class="safety">
+        Overall: <span style="color:#6ee7b7;">Generally Safe (Green)</span> ·
+        Colors: Green = Safe, Yellow = Caution, Red = Higher Risk, Blue = No Hotels, Purple = Great but Few Hotels
+      </div>
+      <p style="font-size:14px; line-height:1.6;">
+        TheSafePlace.com — Massachusetts focuses on real‑world safety and travel vibes. Cities like Boston, Cambridge,
+        Salem, and Plymouth are strong tourist hubs. Some cities need more caution, and rural or mountain areas may have
+        few hotels but amazing nature. Purple places are some of the best day‑trip spots with low hotel density.
+      </p>
+    </section>
+
+    <!-- GREEN TOWNS -->
+    <section class="town-section" id="boston">
+      <div class="place-title">Boston</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Capital of Massachusetts and main hub for tourism, history, sports, and universities. Very walkable with lots of
+        hotels and transit.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">City</span>
+        <span class="tag-pill">Historic</span>
+        <span class="tag-pill">Waterfront</span>
+        <span class="tag-pill">Tourist Hub</span>
+        <span class="tag-pill">Walkable</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Walk the Freedom Trail</li>
+        <li>Visit the Boston Common & Public Garden</li>
+        <li>Explore museums (MFA, Museum of Science)</li>
+        <li>Catch a game at Fenway Park</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Fenway Park</li>
+        <li>Faneuil Hall & Quincy Market</li>
+        <li>Boston Common</li>
+        <li>Newbury Street</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="cambridge">
+      <div class="place-title">Cambridge</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        University city across the river from Boston, home to Harvard and MIT. Very safe and full of students, cafes, and bookstores.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">University</span>
+        <span class="tag-pill">Walkable</span>
+        <span class="tag-pill">Historic</span>
+        <span class="tag-pill">Urban</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Walk around Harvard Yard</li>
+        <li>Visit MIT campus and museums</li>
+        <li>Hang out in Harvard Square</li>
+        <li>Explore local cafes and bookstores</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Harvard University</li>
+        <li>MIT</li>
+        <li>Harvard Square</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="salem">
+      <div class="place-title">Salem</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Coastal city famous for its 1692 witch trials, now a major Halloween and history destination.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Historic</span>
+        <span class="tag-pill">Coastal</span>
+        <span class="tag-pill">Tourist</span>
+        <span class="tag-pill">Spooky</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Visit Salem Witch Museum</li>
+        <li>Walk the historic waterfront</li>
+        <li>Explore old cemeteries and houses</li>
+        <li>Halloween events in October</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Salem Witch Museum</li>
+        <li>The House of the Seven Gables</li>
+        <li>Derby Wharf</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="plymouth">
+      <div class="place-title">Plymouth</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Historic coastal town known as “America’s Hometown”, tied to the Mayflower and early colonial history.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Historic</span>
+        <span class="tag-pill">Coastal</span>
+        <span class="tag-pill">Family‑Friendly</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>See Plymouth Rock</li>
+        <li>Visit Plimoth Patuxet Museums</li>
+        <li>Walk the harbor and waterfront</li>
+        <li>Boat tours and whale watching (seasonal)</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Plymouth Rock</li>
+        <li>Mayflower II</li>
+        <li>Plimoth Patuxet Museums</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="capecod">
+      <div class="place-title">Cape Cod</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Large coastal vacation region with beaches, lighthouses, bike paths, and small towns. Very popular in summer.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Beaches</span>
+        <span class="tag-pill">Summer</span>
+        <span class="tag-pill">Family‑Friendly</span>
+        <span class="tag-pill">Scenic</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Swim and relax on ocean and bay beaches</li>
+        <li>Bike the Cape Cod Rail Trail</li>
+        <li>Visit lighthouses and small towns</li>
+        <li>Whale watching from Provincetown</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Cape Cod National Seashore</li>
+        <li>Provincetown</li>
+        <li>Hyannis Harbor</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="marthas">
+      <div class="place-title">Martha’s Vineyard</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Island off the coast, reachable by ferry. Upscale, scenic, and very popular in summer.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Island</span>
+        <span class="tag-pill">Beaches</span>
+        <span class="tag-pill">Scenic</span>
+        <span class="tag-pill">Summer</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Bike around the island</li>
+        <li>Visit beaches and small towns</li>
+        <li>Explore lighthouses and cliffs</li>
+        <li>Ferry rides and harbor walks</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Oak Bluffs</li>
+        <li>Edgartown</li>
+        <li>Aquinnah Cliffs</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="nantucket">
+      <div class="place-title">Nantucket</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Smaller island further offshore, very picturesque with cobblestone streets and historic homes.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Island</span>
+        <span class="tag-pill">Beaches</span>
+        <span class="tag-pill">Historic</span>
+        <span class="tag-pill">Scenic</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Walk the historic downtown</li>
+        <li>Relax on beaches</li>
+        <li>Bike the island paths</li>
+        <li>Harbor and lighthouse views</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Brant Point Lighthouse</li>
+        <li>Nantucket Harbor</li>
+        <li>Historic downtown</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="stoneham">
+      <div class="place-title">Stoneham</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Suburban town north of Boston with a classic town common, access to Middlesex Fells, and Stone Zoo.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Suburban</span>
+        <span class="tag-pill">Parks</span>
+        <span class="tag-pill">Family‑Friendly</span>
+        <span class="tag-pill">Nature Access</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Walk around Stoneham Town Common</li>
+        <li>Visit Stone Zoo</li>
+        <li>Hike in Middlesex Fells Reservation</li>
+        <li>Enjoy local restaurants and ice cream spots</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Stoneham Town Common</li>
+        <li>Stone Zoo</li>
+        <li>Middlesex Fells Reservation</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="foxborough">
+      <div class="place-title">Foxborough</div>
+      <div class="safety">Safety: <span style="color:#6ee7b7;">Safe (Green)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Stadium and entertainment town, home of the New England Patriots. Big event hub with shopping and dining at Patriot Place.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Stadium Town</span>
+        <span class="tag-pill">Shopping</span>
+        <span class="tag-pill">Events</span>
+        <span class="tag-pill">Family‑Friendly</span>
+        <span class="tag-pill">Suburban</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>NFL games at Gillette Stadium</li>
+        <li>Concerts and large events</li>
+        <li>Shopping at Patriot Place</li>
+        <li>Dining and entertainment</li>
+        <li>Walking the stadium plaza</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Gillette Stadium</li>
+        <li>Patriot Place</li>
+        <li>The Hall at Patriot Place</li>
+      </ul>
+    </section>
+
+    <!-- YELLOW / RED / BLUE -->
+    <section class="town-section" id="springfield">
+      <div class="place-title">Springfield</div>
+      <div class="safety">Safety: <span style="color:#facc15;">Caution (Yellow)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Large city in western Massachusetts with museums and sports history. Some areas are fine, others need caution.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">City</span>
+        <span class="tag-pill">Mixed Safety</span>
+        <span class="tag-pill">Museums</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Visit the Basketball Hall of Fame</li>
+        <li>Explore the Springfield Museums</li>
+        <li>Walk downtown in daytime</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Naismith Memorial Basketball Hall of Fame</li>
+        <li>Springfield Museums</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="worcester">
+      <div class="place-title">Worcester</div>
+      <div class="safety">Safety: <span style="color:#facc15;">Caution (Yellow)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Second‑largest city in New England. Has colleges, restaurants, and culture, but some neighborhoods require caution.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">City</span>
+        <span class="tag-pill">Colleges</span>
+        <span class="tag-pill">Mixed Safety</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Visit Worcester Art Museum</li>
+        <li>Walk around downtown and Canal District</li>
+        <li>Events at DCU Center</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Worcester Art Museum</li>
+        <li>DCU Center</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="fallriver">
+      <div class="place-title">Fall River</div>
+      <div class="safety">Safety: <span style="color:#facc15;">Caution (Yellow)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Industrial city on the water with some historic sites. Mixed safety; stick to main areas.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Industrial</span>
+        <span class="tag-pill">Waterfront</span>
+        <span class="tag-pill">Mixed Safety</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Tour the Battleship Cove museum ships</li>
+        <li>Walk the waterfront areas</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Battleship Cove</li>
+        <li>Lizzie Borden House (nearby)</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="newbedford">
+      <div class="place-title">New Bedford</div>
+      <div class="safety">Safety: <span style="color:#facc15;">Caution (Yellow)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Historic whaling port with museums and a working harbor. Some areas are great, others need caution.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Harbor</span>
+        <span class="tag-pill">Historic</span>
+        <span class="tag-pill">Mixed Safety</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Visit New Bedford Whaling Museum</li>
+        <li>Walk the historic downtown and harbor</li>
+        <li>Boat and fishing trips</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>New Bedford Whaling Museum</li>
+        <li>Historic waterfront</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="lawrence">
+      <div class="place-title">Lawrence</div>
+      <div class="safety">Safety: <span style="color:#fca5a5;">Dangerous (Red)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Post‑industrial city with higher crime and fewer tourist attractions. Not a typical vacation stop.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Industrial</span>
+        <span class="tag-pill">Higher Risk</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>If visiting, stick to daytime and main streets only</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Historic mill buildings (drive‑by only recommended)</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="brockton">
+      <div class="place-title">Brockton</div>
+      <div class="safety">Safety: <span style="color:#fca5a5;">Dangerous (Red)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        City south of Boston with higher crime and limited tourist draw.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Higher Risk</span>
+        <span class="tag-pill">Non‑Tourist</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Only visit for specific reasons and plan carefully</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Local boxing history (Rocky Marciano)</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="westernma">
+      <div class="place-title">Western MA (Rural)</div>
+      <div class="safety">Safety: <span style="color:#60a5fa;">No Hotels (Blue)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Mountains, forests, and small towns. Generally safe but remote with limited lodging.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Rural</span>
+        <span class="tag-pill">Mountains</span>
+        <span class="tag-pill">Forests</span>
+        <span class="tag-pill">Remote</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Hiking and nature walks</li>
+        <li>Scenic drives</li>
+        <li>Camping in designated areas</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Berkshire hills</li>
+        <li>Quabbin Reservoir region</li>
+      </ul>
+    </section>
+
+    <!-- PURPLE ACTIVITY PLACES -->
+    <section class="town-section" id="rockport">
+      <div class="place-title">Rockport</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Small coastal art town with ocean views, shops, and a harbor. Great day‑trip spot.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Coastal</span>
+        <span class="tag-pill">Art Town</span>
+        <span class="tag-pill">Scenic</span>
+        <span class="tag-pill">Day Trip</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Walk Bearskin Neck</li>
+        <li>Visit small galleries and shops</li>
+        <li>Harbor and ocean views</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Motif No. 1</li>
+        <li>Bearskin Neck</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="ipswich">
+      <div class="place-title">Ipswich</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Historic town with one of the best beaches in the state and protected dunes.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Beaches</span>
+        <span class="tag-pill">Nature</span>
+        <span class="tag-pill">Historic</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Visit Crane Beach</li>
+        <li>Walk dunes and wildlife refuge</li>
+        <li>Drive scenic country roads</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Crane Beach</li>
+        <li>Crane Estate</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="essex">
+      <div class="place-title">Essex</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Marshy coastal town known for seafood and boatyards.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Marsh</span>
+        <span class="tag-pill">Seafood</span>
+        <span class="tag-pill">Small Town</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Eat at local seafood shacks</li>
+        <li>Kayak in the marshes</li>
+        <li>Antique shops</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Essex River</li>
+        <li>Seafood restaurants</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="manchester">
+      <div class="place-title">Manchester‑by‑the‑Sea</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Small upscale coastal town with a famous beach and quiet streets.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Coastal</span>
+        <span class="tag-pill">Beaches</span>
+        <span class="tag-pill">Scenic</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Relax at Singing Beach</li>
+        <li>Walk coastal neighborhoods</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Singing Beach</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="concord">
+      <div class="place-title">Concord</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Historic town west of Boston with Revolutionary War sites and Walden Pond.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Historic</span>
+        <span class="tag-pill">Nature</span>
+        <span class="tag-pill">Suburban</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Visit Minute Man National Historical Park</li>
+        <li>Walk around Walden Pond</li>
+        <li>Explore Concord center</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Walden Pond</li>
+        <li>Old North Bridge</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="lincoln">
+      <div class="place-title">Lincoln</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Quiet town with farms, trails, and a major nature center.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Nature</span>
+        <span class="tag-pill">Farms</span>
+        <span class="tag-pill">Trails</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Visit Drumlin Farm</li>
+        <li>Hike local conservation land</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Drumlin Farm Wildlife Sanctuary</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="shelburne">
+      <div class="place-title">Shelburne Falls</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Small village with a famous flower bridge and river views.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Village</span>
+        <span class="tag-pill">Scenic</span>
+        <span class="tag-pill">River</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Walk the Bridge of Flowers</li>
+        <li>View the glacial potholes</li>
+        <li>Explore small shops</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Bridge of Flowers</li>
+        <li>Glacial Potholes</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="charlemont">
+      <div class="place-title">Charlemont</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Outdoor adventure town in western MA.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Adventure</span>
+        <span class="tag-pill">Mountains</span>
+        <span class="tag-pill">River</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Ziplining and aerial parks</li>
+        <li>Rafting on the Deerfield River</li>
+        <li>Mountain biking and hiking</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Berkshire East Mountain Resort</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="williamstown">
+      <div class="place-title">Williamstown</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        College town in the Berkshires with mountains and museums.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">College Town</span>
+        <span class="tag-pill">Mountains</span>
+        <span class="tag-pill">Scenic</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Hike nearby mountains</li>
+        <li>Visit local art museums</li>
+        <li>Walk the town center</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Williams College</li>
+        <li>Clark Art Institute (nearby)</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="lenox">
+      <div class="place-title">Lenox</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Small Berkshire town known for music and nature.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Music</span>
+        <span class="tag-pill">Nature</span>
+        <span class="tag-pill">Small Town</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Attend concerts at Tanglewood (seasonal)</li>
+        <li>Hike local trails</li>
+        <li>Explore town center</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Tanglewood</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="greatbarrington">
+      <div class="place-title">Great Barrington</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Lively Berkshire town with shops, food, and access to nature.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Small Town</span>
+        <span class="tag-pill">Shops</span>
+        <span class="tag-pill">Nature Access</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Walk downtown shops and cafes</li>
+        <li>Drive scenic roads</li>
+        <li>Access nearby hiking areas</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Downtown Great Barrington</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="greylock">
+      <div class="place-title">Mount Greylock Area</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Highest point in Massachusetts with huge views and trails.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Mountain</span>
+        <span class="tag-pill">Hiking</span>
+        <span class="tag-pill">Scenic</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Hike to the summit</li>
+        <li>Drive to the top (seasonal)</li>
+        <li>Picnic and photography</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Mount Greylock Summit</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="wachusett">
+      <div class="place-title">Wachusett Mountain Area</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Central MA mountain with skiing and hiking.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Mountain</span>
+        <span class="tag-pill">Skiing</span>
+        <span class="tag-pill">Hiking</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Ski in winter</li>
+        <li>Hike in warmer months</li>
+        <li>Scenic drives</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Wachusett Mountain Ski Area</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="deerfield">
+      <div class="place-title">Deerfield</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Historic village with preserved houses and museums.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Historic</span>
+        <span class="tag-pill">Village</span>
+        <span class="tag-pill">Museums</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Walk Historic Deerfield</li>
+        <li>Visit local museums</li>
+        <li>Enjoy rural scenery</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Historic Deerfield</li>
+      </ul>
+    </section>
+
+    <section class="town-section" id="plumisland">
+      <div class="place-title">Newbury / Plum Island</div>
+      <div class="safety">Safety: <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></div>
+      <p style="font-size:14px; line-height:1.6;">
+        Barrier island and beach area with wildlife refuge and long sandy shores.
+      </p>
+
+      <h3>Tags</h3>
+      <div>
+        <span class="tag-pill">Beaches</span>
+        <span class="tag-pill">Wildlife</span>
+        <span class="tag-pill">Scenic</span>
+      </div>
+
+      <h3>Activities</h3>
+      <ul class="detail-list">
+        <li>Beach days on Plum Island</li>
+        <li>Birdwatching at the wildlife refuge</li>
+        <li>Walk the dunes and shoreline</li>
+      </ul>
+
+      <h3>Famous Places</h3>
+      <ul class="detail-list">
+        <li>Parker River National Wildlife Refuge</li>
+        <li>Plum Island Beach</li>
+      </ul>
+    </section>
+
+    <!-- ALL TOWNS (ONLY WHEN BUTTON CLICKED / SCROLLED) -->
+    <section id="all-towns">
+      <h2 style="color:#4ade80;">All Massachusetts Towns (On TheSafePlace.com)</h2>
+      <p style="color:#9ca3af;">
+        This list shows every town, city, or region currently included on this page, with their safety color.
+      </p>
+      <ul class="town-list">
+        <li>Boston — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+        <li>Cambridge — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+        <li>Salem — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+        <li>Plymouth — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+        <li>Cape Cod — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+        <li>Martha’s Vineyard — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+        <li>Nantucket — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+        <li>Stoneham — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+        <li>Foxborough — <span style="color:#6ee7b7;">Safe (Green)</span></li>
+
+        <li>Springfield — <span style="color:#facc15;">Caution (Yellow)</span></li>
+        <li>Worcester — <span style="color:#facc15;">Caution (Yellow)</span></li>
+        <li>Fall River — <span style="color:#facc15;">Caution (Yellow)</span></li>
+        <li>New Bedford — <span style="color:#facc15;">Caution (Yellow)</span></li>
+        <li>Lawrence — <span style="color:#fca5a5;">Dangerous (Red)</span></li>
+        <li>Brockton — <span style="color:#fca5a5;">Dangerous (Red)</span></li>
+        <li>Western MA (Rural) — <span style="color:#60a5fa;">No Hotels (Blue)</span></li>
+
+        <li>Rockport — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Ipswich — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Essex — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Manchester‑by‑the‑Sea — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Concord — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Lincoln — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Shelburne Falls — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Charlemont — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Williamstown — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Lenox — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Great Barrington — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Mount Greylock Area — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Wachusett Mountain Area — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Deerfield — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+        <li>Newbury / Plum Island — <span style="color:#e879f9;">Great / Few Hotels (Purple)</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>
